@@ -87,16 +87,23 @@ footer { font-size: .85rem; color: var(--muted); }
 
 /* Main landmark for screen readers; keeps the same spacing as before. */
 .wrap-main { display: grid; gap: inherit; min-width: 0; }
+
+/* accessibility helpers */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: absolute; left: .75rem; top: -4rem; z-index: 10000; padding: .55rem .9rem; background: #111; color: #fff; border-radius: 6px; font-weight: 600; text-decoration: none; outline: 3px solid #fff; outline-offset: 0; }
+.skip-link:focus { top: .75rem; }
+main:focus { outline: none; }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <div class="wrap">
   <header>
     <div class="kicker">By Gwen Sharp · <a href="https://x.com/gsharpokie">@gsharpokie</a></div>
     <h1>Folkway, More, or Taboo?</h1>
     <p class="lede">Norms are the rules and expectations a group uses to guide its members’ behavior. Sociologists sort them by how strongly people react when someone breaks one. Sort these 16 behaviors as they’d be seen in the United States today. Some are easy. Others are meant to start an argument. If you think the answer depends on where, when, or who you ask, choose “It depends.”</p>
   </header>
-  <main class="wrap-main">
+  <main id="main" class="wrap-main" tabindex="-1">
 
   <div class="defs">
     <div class="def" style="border-top-color:var(--folk)"><h2 class="defh">Folkway</h2><p>An everyday custom. Breaking it gets you odd looks or mild annoyance.</p></div>
