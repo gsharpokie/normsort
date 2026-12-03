@@ -51,7 +51,8 @@ header { display: grid; gap: .45rem; }
 .kicker a, footer a, .notes a, .prose a { color: var(--ink); }
 h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.1rem, 7.5vw, 3.2rem); line-height: 1.03; margin: 0; letter-spacing: -.02em; text-wrap: balance; }
 h2 { font-family: var(--display); font-weight: 600; font-size: 1.35rem; line-height: 1.2; margin: 0; text-wrap: balance; }
-h3 { font-family: var(--display); font-weight: 600; font-size: 1.05rem; margin: 0; }
+h3, h2.defh { font-family: var(--display); font-weight: 600; font-size: 1.05rem; margin: 0; }
+h2.defh { line-height: inherit; text-wrap: wrap; }
 .lede { margin: 0; max-width: 62ch; color: var(--muted); }
 .defs { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .8rem; }
 .def { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid; border-radius: 10px; padding: .9rem 1rem; }
@@ -98,9 +99,9 @@ footer { font-size: .85rem; color: var(--muted); }
   <main class="wrap-main">
 
   <div class="defs">
-    <div class="def" style="border-top-color:var(--folk)"><h3>Folkway</h3><p>An everyday custom. Breaking it gets you odd looks or mild annoyance.</p></div>
-    <div class="def" style="border-top-color:var(--more)"><h3>More <span style="font-weight:400">(“MOR-ay”)</span></h3><p>A norm tied to right and wrong. Breaking it gets you judged as a bad person, and sometimes punished.</p></div>
-    <div class="def" style="border-top-color:var(--taboo)"><h3>Taboo</h3><p>A norm so strong that breaking it, or even thinking about it, brings disgust or horror.</p></div>
+    <div class="def" style="border-top-color:var(--folk)"><h2 class="defh">Folkway</h2><p>An everyday custom. Breaking it gets you odd looks or mild annoyance.</p></div>
+    <div class="def" style="border-top-color:var(--more)"><h2 class="defh">More <span style="font-weight:400">(“MOR-ay”)</span></h2><p>A norm tied to right and wrong. Breaking it gets you judged as a bad person, and sometimes punished.</p></div>
+    <div class="def" style="border-top-color:var(--taboo)"><h2 class="defh">Taboo</h2><p>A norm so strong that breaking it, or even thinking about it, brings disgust or horror.</p></div>
   </div>
 
   <section class="card" id="play" aria-live="polite">
@@ -116,7 +117,7 @@ footer { font-size: .85rem; color: var(--muted); }
     <div id="reveal" class="hidden" style="display:grid;gap:.6rem">
       <p class="verdict" id="verdict"></p>
       <p class="note" id="note"></p>
-      <div><button class="primary" id="next">Next</button></div>
+      <div><button class="primary" id="next">Next behavior</button></div>
     </div>
   </section>
 
@@ -151,7 +152,7 @@ footer { font-size: .85rem; color: var(--muted); }
     <p><strong>Sources:</strong> Sumner, William Graham. 1906. <em>Folkways: A Study of the Sociological Importance of Usages, Manners, Customs, Mores, and Morals</em>. Ginn. Douglas, Mary. 1966. <em>Purity and Danger: An Analysis of Concepts of Pollution and Taboo</em>. Routledge. Haidt, Jonathan. 2001. “The Emotional Dog and Its Rational Tail: A Social Intuitionist Approach to Moral Judgment.” <em>Psychological Review</em> 108(4): 814–834.</p>
     <h3>How to cite this page</h3>
     <p>Sharp, Gwen. 2026. “Folkway, More, or Taboo?” <a href="https://gsharpokie.github.io/normsort/">https://gsharpokie.github.io/normsort/</a></p>
-    <p>Have a better card? <a href="https://github.com/gsharpokie/normsort/issues/new">Suggest one</a> (needs a free GitHub account).</p>
+    <p>Have a better card? <a href="https://github.com/gsharpokie/normsort/issues/new">Suggest a new behavior card</a> (needs a free GitHub account).</p>
   </section>
 
   </main>
@@ -210,7 +211,7 @@ function render() {
   $("behavior").textContent = c.t;
   document.querySelectorAll("#sort button").forEach(b => { b.disabled = false; b.setAttribute("aria-pressed", "false"); b.style.background = "transparent"; });
   $("reveal").classList.add("hidden");
-  $("next").textContent = idx === CARDS.length - 1 ? "See the full list" : "Next";
+  $("next").textContent = idx === CARDS.length - 1 ? "See the full list" : "Next behavior";
 }
 function pick(v, btn) {
   const c = CARDS[idx]; picks[idx] = v;
